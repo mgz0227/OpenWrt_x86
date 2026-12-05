@@ -1,4 +1,4 @@
-LuCI owns the service and configuration files; the core package supplies the binary.
+Core supplies the binary; luci-app-adguardhome supplies service files and conffiles.
 
 --- a/feeds/packages/net/adguardhome/Makefile
 +++ b/feeds/packages/net/adguardhome/Makefile

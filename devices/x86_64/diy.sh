@@ -2,7 +2,10 @@
 
 SHELL_FOLDER=$(dirname $(readlink -f "$0"))
 
-bash $SHELL_FOLDER/../common/kernel_6.18.sh
+bash $SHELL_FOLDER/../common/kernel_7.3.sh
+
+# Normalize the upstream CRLF file before applying the OAF kernel patch.
+sed -i 's/\r$//' feeds/miaogongzi/oaf/src/fwx_utils.c || exit 1
 
 #git_clone_path master https://github.com/coolsnowwolf/lede target/linux/x86/files target/linux/x86/patches-6.6
 
@@ -12,19 +15,15 @@ wget -N https://raw.githubusercontent.com/coolsnowwolf/lede/master/target/linux/
 rm -rf package/base-files/files/etc/profile.d/apk-cheatsheet.sh
 #内核升级模块
 #开始
-#6.48.56
-
+#6.48.55
+rm -rf target/linux/generic/backport-6.18/707-v7.3-net-phylink-record-the-PHY-only-once-bringup-cannot-.patch
 
 
 #target/linux/generic
 #git_clone_path 18 https://github.com/graysky2/openwrt target/linux/generic target/linux/generic
 
 
-#以下不能动
-
-#wget -N https://raw.githubusercontent.com/mgz0227/openwrt/refs/heads/6.18.y/target/linux/generic/kernel-6.18 -P target/linux/generic/
-
-#结束
+# Keep the bpf-headers kernel version paired with the generic patches copied above.
 
 #sed -i 's/kmod-r8169/kmod-r8168/' target/linux/x86/image/64.mk
 

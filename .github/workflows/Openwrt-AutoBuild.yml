@@ -422,7 +422,7 @@ jobs:
             openwrt/error*.log
         name: ${{ env.date2 }} ${{matrix.target}} KERNEL:${{ env.KERNEL_VER }} ${{ env.EMOJI }}
         tag_name: ${{ env.date }}_${{matrix.target}}
-        body_path: release.txt
+        body_path: release.txt               
 
     - name: Deploy imagebuilder to server
       uses: easingthemes/ssh-deploy@main
@@ -437,7 +437,6 @@ jobs:
         REMOTE_PORT: ${{ secrets.SERVER_PORT }}
         REMOTE_USER: ${{ secrets.SERVER_USERNAME }}
         TARGET: "/www/wwwroot/op.miaogongzi.cc/25.12"
-        
     - name: WeChat notification
       continue-on-error: true
       if: env.SCKEY

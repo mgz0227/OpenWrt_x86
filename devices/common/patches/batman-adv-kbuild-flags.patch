@@ -1,0 +1,18 @@
+Subject: [PATCH] batman-adv: pass feature defines through CFLAGS_MODULE
+
+Kbuild no longer consumes EXTRA_CFLAGS. Pass the selected feature defines
+through CFLAGS_MODULE so C headers agree with the Kbuild object selection.
+
+Upstream: https://github.com/torvalds/linux/commit/e966ad0edd0056c7491b8f23992c11734ab61ddf
+
+--- a/feeds/routing/batman-adv/Makefile
++++ b/feeds/routing/batman-adv/Makefile
+@@ -83,7 +83,7 @@ define Build/Compile
+ 		$(KERNEL_MAKE_FLAGS) \
+ 		M="$(PKG_BUILD_DIR)/net/batman-adv" \
+ 		$(PKG_EXTRA_KCONFIG) \
+-		EXTRA_CFLAGS="$(PKG_EXTRA_CFLAGS)" \
++		CFLAGS_MODULE="$(PKG_EXTRA_CFLAGS)" \
+ 		NOSTDINC_FLAGS="$(NOSTDINC_FLAGS)" \
+ 		modules
+ endef

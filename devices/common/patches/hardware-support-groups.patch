@@ -1,0 +1,51 @@
+Backport the scanner-support and dvb-support group declarations from openwrt/packages:
+https://github.com/openwrt/packages/commit/05dc1768cbe3221af8c448c783ddfc58f2b95564
+https://github.com/openwrt/packages/commit/a09a32e9bf57ba98ade2c323598926f826c9889d
+
+--- a/feeds/packages/utils/sane-backends/Makefile
++++ b/feeds/packages/utils/sane-backends/Makefile
+@@ -10,7 +10,7 @@
+ 
+ PKG_NAME:=sane-backends
+ PKG_VERSION:=1.4.0
+-PKG_RELEASE:=1
++PKG_RELEASE:=2
+ 
+ PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
+ PKG_SOURCE_URL:=https://gitlab.com/-/project/429008/uploads/843c156420e211859e974f78f64c3ea3/
+@@ -127,9 +127,9 @@
+ $(call Package/sane-backends/Default)
+   SECTION:=utils
+   CATEGORY:=Utilities
+-  DEPENDS:=+libsane
++  DEPENDS:=scanner-support +libsane
+   TITLE+= (network daemon)
+-  USERID:=saned:scanner
++  USERID:=saned:scanner=47
+ endef
+ 
+ define Package/sane-daemon/description
+--- a/feeds/packages/multimedia/tvheadend/Makefile
++++ b/feeds/packages/multimedia/tvheadend/Makefile
+@@ -1,7 +1,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=tvheadend
+-PKG_RELEASE:=1
++PKG_RELEASE:=2
+ 
+ PKG_SOURCE_PROTO:=git
+ PKG_SOURCE_URL:=https://github.com/tvheadend/tvheadend
+@@ -34,10 +34,11 @@
+   CATEGORY:=Multimedia
+   TITLE:=TV streaming server
+   MENU:=1
+-  USERID:=tvheadend:dvb
++  USERID:=tvheadend:dvb=49
+   URL:=https://tvheadend.org
+   MAINTAINER:=Marius Dinu <m95d+git@psihoexpert.ro>
+   DEPENDS:= \
++	dvb-support \
+ 	+librt \
+ 	+libffi \
+ 	+libopenssl \
