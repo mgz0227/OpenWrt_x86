@@ -1,3 +1,17 @@
+--- a/package/base-files/Makefile
++++ b/package/base-files/Makefile
+@@ -123,3 +123,4 @@
+ ifneq ($(CONFIG_USE_APK),)
+ ifndef CONFIG_BUILDBOT
++  APK_KEY_SERIES:=$(shell printf '%s\n' '$(call sed_escape,$(VERSION_NUMBER))' | sed -nE 's/^v?([0-9]+\.[0-9]+).*/\1/p')
+   define Package/base-files/install-key
+@@ -127,4 +128,4 @@ ifndef CONFIG_BUILDBOT
+-	$(CP) $(BUILD_KEY_APK_PUB) $(1)/etc/apk/keys/
++	$(INSTALL_DATA) $(BUILD_KEY_APK_PUB) $(1)/etc/apk/keys/MeowWrt-$(or $(APK_KEY_SERIES),SNAPSHOT).pem
+   endef
+ endif
+ else
+
 --- a/package/base-files/files/lib/upgrade/fwtool.sh
 +++ b/package/base-files/files/lib/upgrade/fwtool.sh
 @@ -84,7 +84,7 @@ fwtool_check_image() {
