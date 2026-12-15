@@ -1,0 +1,12 @@
+procd_open_instance() accepts an optional name. Its remaining arguments
+are unused, and ash reports an out-of-range shift for unnamed instances.
+
+--- a/package/system/procd/files/procd.sh
++++ b/package/system/procd/files/procd.sh
+@@ -145,5 +145,5 @@
+ _procd_open_instance() {
+-	local name="$1"; shift
++	local name="${1:-}"
+ 
+ 	_PROCD_INSTANCE_SEQ="$(($_PROCD_INSTANCE_SEQ + 1))"
+ 	name="${name:-instance$_PROCD_INSTANCE_SEQ}"
