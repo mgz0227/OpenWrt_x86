@@ -6,7 +6,7 @@ git clone --depth 1 --single-branch --branch kernel-7.3 https://github.com/grays
 rm -rf include target/linux target/Config.in scripts/target-metadata.pl package/boot package/devel package/firmware package/system package/kernel package/libs package/network tools toolchain || exit 1
 cd new || exit 1
 
-cp -rf --parents rules.mk include target/linux target/Config.in scripts/target-metadata.pl scripts/cache-run.sh scripts/build-time-log.sh package/boot package/devel package/firmware package/system package/kernel package/libs package/network tools toolchain config ../ || exit 1
+cp -rf --parents rules.mk include target/linux target/Config.in scripts/target-metadata.pl scripts/cache-run.sh scripts/build-time-log.sh scripts/whence-licenses.sh package/boot package/devel package/firmware package/system package/kernel package/libs package/network tools toolchain config ../ || exit 1
 
 
 cd - || exit 1
