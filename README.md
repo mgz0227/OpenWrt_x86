@@ -1,12 +1,9 @@
 [![Build OpenWrt](https://github.com/mgz0227/OpenWrt_x86/actions/workflows/Openwrt-AutoBuild.yml/badge.svg)](https://github.com/mgz0227/OpenWrt_x86/actions/workflows/Openwrt-AutoBuild.yml)
 
-# Linux Kernel Release Timeline (v7.4-v7.7)
+# Linux Kernel Release Timeline (v7.5-v7.8)
 
 | Version | Stage | Start Date | End Date |
 |---------|---------------|------------|------------|
-| v7.4 | Merge Window | 2026-10-19 | 2026-11-01 |
-| v7.4 | -rc1 | 2026-11-01 | |
-| v7.4 | Final Release | 2026-12-20 | |
 | v7.5 | Merge Window | 2026-12-21 | 2027-01-03 |
 | v7.5 | -rc1 | 2027-01-03 | |
 | v7.5 | Final Release | 2027-02-21 | |
@@ -16,6 +13,9 @@
 | v7.7 | Merge Window | 2027-04-26 | 2027-05-09 |
 | v7.7 | -rc1 | 2027-05-09 | |
 | v7.7 | Final Release | 2027-06-27 | |
+| v7.8 | Merge Window | 2027-06-28 | 2027-07-11 |
+| v7.8 | -rc1 | 2027-07-11 | |
+| v7.8 | Final Release | 2027-08-29 | |
 
 
 ## 1. **固件**
