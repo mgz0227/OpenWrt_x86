@@ -16,6 +16,13 @@ sed -i "/video/d" feeds.conf.default
 sed -i '/	refresh_config();/d' scripts/feeds
 
 ./scripts/feeds update -a
+
+# The feed can update ddns-go to 7.x while still targeting its v6 Go module.
+ddns_go_mk=feeds/miaogongzi/ddns-go/Makefile
+if grep -q '^PKG_VERSION:=7\.' "$ddns_go_mk"; then
+	sed -i 's|^GO_PKG:=github\.com/jeessy2/ddns-go/v6$|GO_PKG:=github.com/jeessy2/ddns-go/v7|' "$ddns_go_mk" || exit 1
+fi
+
 ./scripts/feeds install -a -p miaogongzi -f
 ./scripts/feeds install -a
 
